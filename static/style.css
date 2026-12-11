@@ -118,7 +118,8 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    animation: fadeIn 1s ease-out 0.2s backwards;
+    animation: fadeIn 1s ease-out 0.2s forwards;
+    animation-fill-mode: forwards;
 }
 
 /* Subtitle */
