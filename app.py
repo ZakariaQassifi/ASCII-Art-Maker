@@ -20,12 +20,8 @@ from PIL import Image, ImageOps
 
 app = Flask(__name__)
 
-# Hard ceiling on upload size so a single huge file can't exhaust memory.
-app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MiB
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024 
 
-# Terminal character cells are taller than they are wide (~1:2).  Multiplying
-# the computed row count by this factor keeps the ASCII art from looking
-# vertically stretched.
 CHAR_ASPECT = 0.52
 
 
@@ -57,14 +53,13 @@ def resize():
     try:
         img = Image.open(file.stream)
         img = ImageOps.exif_transpose(img).convert("RGB")
-    except Exception as exc:  # corrupt / unsupported image
+    except Exception as exc:
         return jsonify({"error": f"Cannot open image: {exc}"}), 400
 
     width, height = img.size
     if width == 0 or height == 0:
         return jsonify({"error": "Image has zero dimensions"}), 400
 
-    # Correct for terminal character aspect ratio so art isn't stretched.
     new_w = columns
     new_h = max(1, int(round((height / width) * new_w * CHAR_ASPECT)))
 
