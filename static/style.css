@@ -1,0 +1,204 @@
+/* ==========================================================================
+   ASCII Fire Terminal — styles
+   ========================================================================== */
+
+:root {
+    --bg: #0b0c10;
+    --panel: #12141c;
+    --border: #2a303c;
+    --text: #c9d1d9;
+    --muted: #7a8294;
+    --accent: #00ff88;
+    --accent-dim: #00a86b;
+    --fire: #ff5500;
+    --fire-glow: rgba(255, 85, 0, 0.35);
+    --danger: #ff5f56;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden; /* app fills the viewport; inner areas scroll only when needed */
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+/* ------------------------------------------------------------------ Terminal */
+.terminal-window {
+    width: 100%;
+    max-width: 1050px;
+    height: 82vh;
+    max-height: 720px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header: dots + typing title */
+.terminal-header {
+    background: #0e1017;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.window-controls { display: flex; gap: 7px; flex-shrink: 0; }
+.dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #454a56;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.15);
+}
+.dot.red { background: var(--danger); box-shadow: 0 0 8px var(--danger), inset 0 1px 1px rgba(255,255,255,0.2); }
+.dot.yellow { background: #ffbd2e; box-shadow: 0 0 8px #ffbd2e, inset 0 1px 1px rgba(255,255,255,0.2); }
+.dot.green { background: #27c93f; box-shadow: 0 0 8px #27c93f, inset 0 1px 1px rgba(255,255,255,0.2); }
+
+.title-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+.title {
+    color: var(--muted); font-size: 12.5px; letter-spacing: 0.3px;
+    white-space: pre; overflow: hidden; text-overflow: ellipsis;
+}
+.title.cursor { color: var(--accent); font-family: "Courier New", Courier, monospace; }
+.blink {
+    animation: blink 1s steps(1) infinite;
+    color: var(--accent);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12.5px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ------------------------------------------------------------------ Controls */
+.controls-panel {
+    background: #0f1119;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+    flex-shrink: 0;
+    overflow-x: auto;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+    flex-shrink: 0;
+}
+
+.control-group label {
+    font-size: 11.5px; color: var(--muted); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    display: flex; justify-content: space-between;
+}
+.control-group label span { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.control-group input[type="range"] {
+    width: 130px; height: 5px; border-radius: 3px; background: var(--border);
+    border: none; outline: none; -webkit-appearance: none; accent-color: var(--accent);
+    padding: 0;
+}
+.control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); cursor: pointer; box-shadow: 0 0 8px var(--accent-dim);
+}
+.control-group select {
+    width: 130px; height: 26px; background: var(--panel); border: 1px solid var(--border);
+    color: var(--text); border-radius: 4px; padding: 0 6px; font-size: 12px;
+    outline: none;
+}
+.control-group select:focus { border-color: var(--accent); }
+
+.control-group.actions {
+    flex-direction: row; flex-direction: row; gap: 8px; align-items: end; min-width: auto;
+}
+.control-group.actions button { width: auto; }
+
+button {
+    background: linear-gradient(180deg, #1f232e, #161821);
+    border: 1px solid var(--border); color: var(--text);
+    padding: 6px 12px; border-radius: 5px; font-size: 12px; cursor: pointer;
+    font-family: inherit; font-weight: 600;
+}
+button:hover { border-color: var(--accent); color: var(--accent); }
+button:active { transform: translateY(1px); }
+.btn-toggle.toggled { background: var(--fire); border-color: var(--fire); color: #fff; }
+
+/* ------------------------------------------------------------------ Screen */
+.screen-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #050608;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#asciiCanvas {
+    display: block;
+    max-width: 100%;
+    /* Intrinsic aspect ratio is preserved by the browser (replaced element). */
+    width: auto;
+    height: auto;
+}
+
+.drop-hint {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    background: rgba(5, 6, 8, 0.7); color: var(--muted);
+    font-size: 13px; text-align: center; padding: 24px;
+    backdrop-filter: blur(3px);
+    /* Allow clicks so the browse button and the drop zone itself are clickable */
+    pointer-events: auto; opacity: 1; transition: opacity 0.25s;
+    cursor: pointer;
+}
+.drop-hint.hidden { opacity: 0; pointer-events: none; }
+.drop-hint button {
+    pointer-events: auto;
+    background: transparent; border: 1px solid var(--border); color: var(--accent);
+    padding: 4px 10px; border-radius: 4px; cursor: pointer;
+}
+.drop-hint button:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+.hint-icon { font-size: 22px; color: var(--muted); }
+
+.drop-hint.drag-over { opacity: 1; background: rgba(0, 255, 136, 0.15); color: var(--accent); border: 1px dashed var(--accent); }
+
+.status {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    font-size: 11.5px; color: var(--muted); background: rgba(0,0,0,0.6);
+    padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border);
+    white-space: nowrap; pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ Responsive */
+@media (max-width: 640px) {
+    body { padding: 10px; align-items: flex-start; padding-top: 10px; }
+    .terminal-window { height: 90vh; max-height: none; }
+    .controls-panel { gap: 12px; padding: 8px 10px; }
+    .control-group { min-width: 110px; }
+    .control-group input[type="range"] { width: 90px; }
+    .control-group.actions { flex-direction: column; width: 100%; }
+    .control-group.actions button { width: 100%; }
+    .drop-hint { padding: 16px; font-size: 12px; }
+}
