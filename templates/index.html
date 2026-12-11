@@ -8,72 +8,111 @@
 </head>
 <body>
 
-    <div class="terminal-window">
-        <!-- Header: OS dots + live typing/boot sequence -->
-        <div class="terminal-header">
-            <div class="window-controls">
-                <div class="dot red"></div>
-                <div class="dot yellow"></div>
-                <div class="dot green"></div>
-            </div>
-            <div class="title-wrap">
-                <span class="title cursor" id="boot-title">user@ascii-art:~$</span>
-                <span class="title blink" id="boot-cursor">_</span>
-            </div>
+    <!-- =========================
+       FULL-SCREEN HERO SECTION
+       ========================= -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <!-- Badge/Pill -->
+            <span class="hero-badge">✦ Interactive ASCII &amp; ANSI Engine</span>
+
+            <!-- Main Headline with fade-in animation -->
+            <h1 class="hero-headline">Welcome to ASCII Art Maker</h1>
+
+            <!-- Subtitle -->
+            <p class="hero-subtitle">
+                Transform any image into live, animated ASCII/ANSI terminal art in real time.
+            </p>
+
+            <!-- Primary CTA that scrolls down -->
+            <a href="#terminal-section" class="hero-cta">Launch Terminal ↓</a>
         </div>
 
-        <!-- Interactive controls panel -->
-        <div class="controls-panel">
-            <div class="control-group">
-                <label>Resolution <span id="val-cols">120</span> cols</label>
-                <input type="range" id="cols" min="60" max="200" step="10" value="120">
+        <!-- Animated Scroll Down Indicator -->
+        <div class="hero-scroll-indicator" id="heroScrollIndicator">
+            <span>Scroll down to start</span>
+        </div>
+    </section>
+
+    <!-- =========================
+       TERMINAL WORKSPACE SECTION
+       ========================= -->
+    <main id="terminal-section">
+        <div class="terminal-window">
+            <!-- Header: OS dots + live typing/boot sequence -->
+            <div class="terminal-header">
+                <div class="window-controls">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <div class="title-wrap">
+                    <span class="title cursor" id="boot-title">user@ascii-art:~$</span>
+                    <span class="title blink" id="boot-cursor">_</span>
+                </div>
             </div>
 
-            <div class="control-group">
-                <label>Wave Intensity <span id="val-wave">1.0</span></label>
-                <input type="range" id="wave" min="0" max="2" step="0.1" value="1">
+            <!-- Interactive controls panel -->
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label>Resolution <span id="val-cols">120</span> cols</label>
+                    <input type="range" id="cols" min="60" max="200" step="10" value="120">
+                </div>
+
+                <div class="control-group">
+                    <label>Wave Intensity <span id="val-wave">1.0</span></label>
+                    <input type="range" id="wave" min="0" max="2" step="0.1" value="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Anim Speed <span id="val-speed">1.0</span>x</label>
+                    <input type="range" id="speed" min="0" max="3" step="0.1" value="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Fire Glow <span id="val-flicker">1.0</span></label>
+                    <input type="range" id="flicker" min="0" max="2" step="0.1" value="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Char Ramp</label>
+                    <select id="ramp">
+                        <option value=" .:-=+*#%@">Standard  .:-=+*#%@</option>
+                        <option value=" ░▒▓█">Blocks  ░▒▓█</option>
+                        <option value=" 01">Matrix/Binary  01</option>
+                    </select>
+                </div>
+
+                <div class="control-group actions">
+                    <button type="button" id="btn-pause" class="btn-toggle">Pause</button>
+                    <button type="button" id="btn-reset">Reset</button>
+                    <button type="button" id="btn-export-png">Export PNG</button>
+                    <button type="button" id="btn-copy-ascii">Copy ASCII</button>
+                </div>
             </div>
 
-            <div class="control-group">
-                <label>Anim Speed <span id="val-speed">1.0</span>x</label>
-                <input type="range" id="speed" min="0" max="3" step="0.1" value="1">
-            </div>
-
-            <div class="control-group">
-                <label>Fire Glow <span id="val-flicker">1.0</span></label>
-                <input type="range" id="flicker" min="0" max="2" step="0.1" value="1">
-            </div>
-
-            <div class="control-group">
-                <label>Char Ramp</label>
-                <select id="ramp">
-                    <option value=" .:-=+*#%@">Standard  .:-=+*#%@</option>
-                    <option value=" ░▒▓█">Blocks  ░▒▓█</option>
-                    <option value=" 01">Matrix/Binary  01</option>
-                </select>
-            </div>
-
-            <div class="control-group actions">
-                <button type="button" id="btn-pause" class="btn-toggle">Pause</button>
-                <button type="button" id="btn-reset">Reset</button>
-                <button type="button" id="btn-export-png">Export PNG</button>
-                <button type="button" id="btn-copy-ascii">Copy ASCII</button>
+            <!-- Screen: drag-and-drop zone + canvas -->
+            <div class="screen-wrap" id="dropZone">
+                <div class="drop-hint" id="dropHint">
+                    <span class="hint-icon">&#8597;</span>
+                    Drag &amp; drop an image here, or <button type="button" id="btnBrowse">browse files</button>
+                    <input type="file" id="fileInput" accept="image/*" hidden aria-hidden="true">
+                </div>
+                <canvas id="asciiCanvas"></canvas>
+                <div class="status" id="status">Ready. Drop an image or click browse to start.</div>
             </div>
         </div>
+    </main>
 
-        <!-- Screen: drag-and-drop zone + canvas -->
-        <div class="screen-wrap" id="dropZone">
-            <div class="drop-hint" id="dropHint">
-                <span class="hint-icon">&#8597;</span>
-                Drag &amp; drop an image here, or <button type="button" id="btnBrowse">browse files</button>
-                <input type="file" id="fileInput" accept="image/*" hidden aria-hidden="true">
-            </div>
-            <canvas id="asciiCanvas"></canvas>
-            <div class="status" id="status">Ready. Drop an image or click browse to start.</div>
+    <!-- =========================
+       SLEEK DEVELOPER FOOTER
+       ========================= -->
+    <footer>
+        <div class="footer-content">
+            <span>Powered by <a href="https://github.com/zakariaqassifi" target="_blank" rel="noopener noreferrer">Zakaria Qassifi</a></span>
+            <!-- Replace with your exact GitHub profile URL -->
         </div>
-    </div>
-
-    <input type="file" id="hiddenExportInput" hidden>
+    </footer>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
