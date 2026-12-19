@@ -1,15 +1,3 @@
-"""
-ASCII Art Terminal — Flask backend.
-
-This is a thin, production-oriented server. All real-time ASCII rendering and
-the 60 FPS animation loop live in the browser (static/script.js) so the server
-never blocks on per-frame work. Flask only:
-  * serves the SPA (templates/index.html) and static assets,
-  * offers an optional /resize endpoint that downscales very large uploads
-    server-side (with terminal character-aspect correction) before sending the
-    image back to the client as a data-URL.
-"""
-
 from __future__ import annotations
 
 import base64
